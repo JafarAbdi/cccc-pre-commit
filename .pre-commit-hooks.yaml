@@ -3,5 +3,5 @@
   entry: run-cccc
   language: unsupported_script
   minimum_pre_commit_version: 4.4.0
-  files: \.(py|pyi|rs)$
+  files: \.(py|pyi|rs|cpp|cc|cxx|hpp|hh|hxx|h\+\+|tpp|ipp)$
   require_serial: true

@@ -11,11 +11,11 @@ arch=$(uname -m)
 case $arch in
 x86_64)
     target=x86_64-unknown-linux-musl
-    sha256=8a4492a877d566edb75aa8b8501f28a21fdb43789d125e6ac99dfc67a00a919b
+    sha256=2de53ed83e828319e84a0e2501e28656c4dfe91b6e2e9a012e8d0a5f370151e2
     ;;
 aarch64)
     target=aarch64-unknown-linux-musl
-    sha256=cfaaa99aa9c731005984702d9ed5f7efda8f169b39030be9c01cdd557b260799
+    sha256=fd3773d8b143077f8065e8138a433eb4aad03c7266e84ec9845d0ef56f2a2179
     ;;
 *)
     echo "run-cccc: unsupported architecture: $arch (x86_64 or aarch64 only)" >&2
@@ -32,16 +32,17 @@ else
     exit 1
 fi
 
-cache_dir=$cache_base/cccc-pre-commit/v1.6.0/$target
+version=v1.9.1
+cache_dir=$cache_base/cccc-pre-commit/$version/$target
 binary=$cache_dir/cccc
 
 if [ ! -x "$binary" ]; then
     mkdir -p "$cache_dir"
     tmp=$(mktemp -d "$cache_dir/install.XXXXXX")
     trap 'rm -rf "$tmp"' EXIT HUP INT TERM
-    archive=cccc-v1.6.0-$target.tar.gz
+    archive=cccc-$version-$target.tar.gz
     curl -fsSL -o "$tmp/$archive" \
-        "https://github.com/moznion/cccc/releases/download/v1.6.0/$archive"
+        "https://github.com/moznion/cccc/releases/download/$version/$archive"
     printf '%s  %s\n' "$sha256" "$tmp/$archive" | sha256sum -c - >/dev/null
     tar -xzf "$tmp/$archive" -C "$tmp" cccc
     chmod 755 "$tmp/cccc"

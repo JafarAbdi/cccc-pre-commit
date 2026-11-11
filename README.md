@@ -1,11 +1,13 @@
 # cccc-pre-commit
 
-Run [cccc](https://github.com/moznion/cccc) on staged Python and Rust files without compiling it.
+Run [cccc](https://github.com/moznion/cccc) on staged Python, Rust, and C++ files without compiling them.
+
+C++ extensions: `.cpp`, `.cc`, `.cxx`, `.hpp`, `.hh`, `.hxx`, `.h++`, `.tpp`, and `.ipp`. `.h` is excluded because cccc treats it as C; C++ module files (`.cppm`/`.ixx`) are not supported.
 
 ```yaml
 repos:
   - repo: https://github.com/JafarAbdi/cccc-pre-commit
-    rev: v1.6.0
+    rev: v1.9.1
     hooks:
       - id: cccc
         args: [--max-cyclomatic=10, --top-cyclomatic=20, --table]
