@@ -51,4 +51,7 @@ if [ ! -x "$binary" ]; then
     trap - EXIT HUP INT TERM
 fi
 
-exec "$binary" "$@"
+"$binary" "$@" && exit 0
+status=$?
+echo "cccc: delete or merge branches first. Extract a function only along a real responsibility, not to pass this check." >&2
+exit "$status"
